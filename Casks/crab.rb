@@ -23,7 +23,7 @@ cask "crab" do
     # quarantines cask downloads, which makes Gatekeeper refuse an ad-hoc app. Clear the
     # quarantine flag so the app opens normally; remove once releases are notarized.
     run "/usr/bin/xattr",
-        args: ["-dr", "com.apple.quarantine", "{{appdir}}/Crab.app"],
+        args:           ["-dr", "com.apple.quarantine", "{{appdir}}/Crab.app"],
         writable_paths: ["{{appdir}}/Crab.app"]
   end
 
