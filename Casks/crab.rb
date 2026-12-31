@@ -13,16 +13,18 @@ cask "crab" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :sonoma"
   depends_on arch: :arm64
+  depends_on macos: :sonoma
 
   app "Crab.app"
 
-  postflight do
+  postflight_steps do
     # Release builds are ad-hoc signed (no Apple Developer ID / notarization) and Homebrew
     # quarantines cask downloads, which makes Gatekeeper refuse an ad-hoc app. Clear the
     # quarantine flag so the app opens normally; remove once releases are notarized.
-    system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{appdir}/Crab.app"]
+    run "/usr/bin/xattr",
+        args: ["-dr", "com.apple.quarantine", "{{appdir}}/Crab.app"],
+        writable_paths: ["{{appdir}}/Crab.app"]
   end
 
   zap trash: [
