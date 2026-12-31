@@ -2,8 +2,7 @@ cask "crab" do
   version "0.1.0"
   sha256 "bf55250d002e333c472647c20e1f8b0753a9a63554deba96d0f4be6eac027cb0"
 
-  url "https://github.com/davhsi/crab/releases/download/v#{version}/Crab-#{version}-macOS-arm64.zip",
-      verified: "github.com/davhsi/crab/"
+  url "https://github.com/davhsi/crab/releases/download/v#{version}/Crab-#{version}-macOS-arm64.zip"
   name "Crab"
   desc "Local, privacy-first push-to-talk dictation powered by TinyASR"
   homepage "https://github.com/davhsi/crab"
